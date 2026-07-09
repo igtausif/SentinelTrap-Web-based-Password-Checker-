@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SentinelTrap — Password Strength Auditor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="hdr">
+      <div class="hdr-badge">◈</div>
+      <div>
+        <h1>SENTINEL<span>TRAP</span></h1>
+        <p class="tag">local, offline password strength audit — nothing leaves your machine untested</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <form id="audit-form" autocomplete="off">
+        <label class="field">
+          <span class="field-label">01 / target password</span>
+          <div class="input-row">
+            <input type="password" id="password" name="password" placeholder="Enter the password to audit" required>
+            <button type="button" id="toggle-visibility" aria-label="Toggle password visibility">◎</button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field-label">02 / associated email <em>(optional — enables email-derived checks &amp; alerts)</em></span>
+          <input type="email" id="email" name="email" placeholder="you@example.com">
+        </label>
+
+        <button type="submit" class="run-btn">
+          <span class="run-btn-label">RUN AUDIT</span>
+          <span class="run-btn-icon">▶</span>
+        </button>
+      </form>
+    </section>
+
+    <section class="panel scan-panel" id="scan-panel" hidden>
+      <h2 class="scan-title">audit in progress</h2>
+      <ul class="scan-list" id="scan-list"></ul>
+    </section>
+
+    <section class="panel result-panel" id="result-panel" hidden>
+      <div class="verdict" id="verdict"></div>
+      <ul class="reasons" id="reasons"></ul>
+      <p class="alert-note" id="alert-note"></p>
+    </section>
+
+    <footer class="ftr">
+      <p>Audit your own credentials only. Every run is logged locally to <code>password_checker.log</code> — passwords are masked, never stored in full.</p>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
